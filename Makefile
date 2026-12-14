@@ -29,4 +29,4 @@ lint:
 	cd frontend && pnpm lint && pnpm typecheck
 
 clean:
-	rm -rf backend/bin frontend/dist .onora-game-data
+	rm -rf backend/bin frontend/dist .onora-game-data backend/.onora-game-data
