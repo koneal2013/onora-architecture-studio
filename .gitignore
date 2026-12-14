@@ -1,0 +1,25 @@
+# Runtime data & local state
+.onora-game-data/
+data/
+*.db
+*.sqlite
+
+# Dependencies & builds
+node_modules/
+frontend/node_modules/
+frontend/dist/
+dist/
+bin/
+backend/bin/
+coverage/
+*.tsbuildinfo
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# OS & logs
+.DS_Store
+*.log
+*.tmp

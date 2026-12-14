@@ -1,0 +1,191 @@
+/* ==========================================================================
+   ONORA DESIGN SYSTEM — CANONICAL TOKENS
+   Ported verbatim from Onora docs/design-system/tokens/{colors,typography,spacing}.css.
+
+   Hard Laws:
+   - Two-Golds Law: #B8932E on Cream (:root), #C9A24A on Forest ([data-theme="dark"]).
+     Never mix the two golds on the same surface.
+   - --on-accent is always #13241C (deep forest) — never white-on-gold.
+   - Gold is the ONLY semantic accent. Status colors communicate state;
+     provider colors communicate categorical identity.
+   - Lora italic + gold left rule is reserved strictly for Taylor's voice.
+   ========================================================================== */
+
+:root {
+  /* ---- core · light (cream — daily work surface) ---- */
+  --bg: #F6F1E7;
+  --card: #FFFFFF;
+  --text: #13241C;
+  --muted: #6E7D6F;
+  --accent: #B8932E;
+  --on-accent: #13241C;
+  --accent2: #C98F77;
+  --track: #E3E7DC;
+  --border: #E6E2D2;
+
+  /* ---- gold extensions ---- */
+  --accent-soft: rgba(184, 147, 46, 0.10);
+  --accent-line: rgba(184, 147, 46, 0.30);
+
+  /* ---- dark forest brand header lockup (always Forest surface) ---- */
+  --header-bg: #13241C;
+  --header-surface: #1A3026;
+  --header-text: #EFE7D3;
+  --header-muted: #9DAE9E;
+  --header-accent: #C9A24A;
+  --header-on-accent: #13241C;
+  --header-accent-soft: rgba(201, 162, 74, 0.12);
+  --header-accent-line: rgba(201, 162, 74, 0.30);
+  --header-border: #223A2B;
+  --header-track: #284536;
+
+  /* ---- semantic status (warm-retuned, AA on cream) ---- */
+  --success: #38714E;
+  --warning: #9E5A1C;
+  --danger: #A23A2C;
+  --info: #4A6B8C;
+  --on-success: #F6F1E7;
+  --on-warning: #F6F1E7;
+  --on-danger: #F6F1E7;
+  --on-info: #F6F1E7;
+  --success-soft: rgba(56, 113, 78, 0.10);
+  --warning-soft: rgba(158, 90, 28, 0.10);
+  --danger-soft: rgba(162, 58, 44, 0.08);
+  --info-soft: rgba(74, 107, 140, 0.10);
+
+  /* ---- provider / architecture layer categorical palette (6 slots, AA for forest text at 0.9 fills) ---- */
+  --provider-coach: #C9A24A;
+  --provider-physician: #7E9BB8;
+  --provider-admin: #C4838E;
+  --provider-desk: #7FA98C;
+  --provider-5: #A48BC0;
+  --provider-6: #C98F77;
+
+  /* ---- vitality / health bands (aliases into semantic set) ---- */
+  --band-low: var(--danger);
+  --band-mid: var(--accent);
+  --band-high: var(--success);
+
+  /* ---- overlay & focus ---- */
+  --scrim: rgba(9, 24, 16, 0.45);
+  --focus: var(--accent);
+
+  /* ---- elevation (hairlines first; shadows only for floating layers) ---- */
+  --shadow-popover: 0 8px 28px rgba(9, 24, 16, 0.22);
+  --shadow-hover: 0 4px 16px rgba(9, 24, 16, 0.16);
+  --shadow-plaque: 0 12px 32px rgba(9, 24, 16, 0.35);
+
+  /* ---- typography families ---- */
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Lora", Georgia, serif;
+  --font-ui: "Montserrat", "Helvetica Neue", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  /* ---- display ramp (Cormorant 600) ---- */
+  --display-hero: 600 64px/1.05 var(--font-display);
+  --display-xl: 600 40px/1.1 var(--font-display);
+  --display-l: 600 34px/1.12 var(--font-display);
+  --display-m: 600 26px/1.15 var(--font-display);
+  --display-s: 600 20px/1.2 var(--font-display);
+
+  /* ---- numerals (Cormorant 600) ---- */
+  --value-xl: 600 36px/1.1 var(--font-display);
+  --value-l: 600 30px/1.1 var(--font-display);
+  --value-m: 600 24px/1.1 var(--font-display);
+  --value-s: 600 19px/1.15 var(--font-display);
+
+  /* ---- body (Lora 400) ---- */
+  --body-l: 400 15px/1.55 var(--font-body);
+  --body-m: 400 14px/1.5 var(--font-body);
+  --body-s: 400 13px/1.5 var(--font-body);
+
+  /* ---- UI caps (Montserrat; ALL-CAPS, tracking tuned per size) ---- */
+  --label-l: 700 11px/1.2 var(--font-ui);
+  --tracking-l: 0.6px;
+  --label-m: 700 10px/1.2 var(--font-ui);
+  --tracking-m: 1.4px;
+  --label-s: 600 9.5px/1.2 var(--font-ui);
+  --tracking-s: 1px;
+  --label-xs: 700 9px/1.2 var(--font-ui);
+  --tracking-xs: 0.8px;
+
+  /* ---- web portal quiet UI (density) ---- */
+  --ui-m: 600 13px/1.4 var(--font-ui);
+  --ui-s: 600 12px/1.4 var(--font-ui);
+  --mono-s: 400 12px/1.5 var(--font-mono);
+
+  /* ---- 4-pt spacing scale ---- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --inset-screen-mobile: 20px;
+  --inset-screen-web: 24px;
+  --inset-card: 16px;
+  --gap-tight: 8px;
+  --gap-default: 12px;
+  --gap-loose: 16px;
+
+  /* ---- radius by role ---- */
+  --radius-pill: 999px;
+  --radius-sheet: 20px;
+  --radius-surface: 16px;
+  --radius-surface-web: 10px;
+  --radius-control: 12px;
+  --radius-control-web: 8px;
+  --radius-badge: 6px;
+
+  /* ---- motion: calm, never bouncy ---- */
+  --ease-standard: cubic-bezier(0.4, 0.0, 0.2, 1);
+  --ease-enter: cubic-bezier(0.0, 0.0, 0.2, 1);
+  --duration-fast: 160ms;
+  --duration-base: 280ms;
+  --duration-slow: 600ms;
+  --duration-count: 900ms;
+  --rise-s: 14px;
+  --rise-l: 30px;
+}
+
+/* ---- dark (forest — brand hero mode) ---- */
+[data-theme="dark"],
+.theme-dark {
+  --bg: #13241C;
+  --card: #1A3026;
+  --text: #EFE7D3;
+  --muted: #9DAE9E;
+  --accent: #C9A24A;
+  --on-accent: #13241C;
+  --accent2: #C98F77;
+  --track: #284536;
+  --border: #223A2B;
+
+  --accent-soft: rgba(201, 162, 74, 0.12);
+  --accent-line: rgba(201, 162, 74, 0.30);
+
+  --success: #86BD97;
+  --warning: #DFA36A;
+  --danger: #DE8D7E;
+  --info: #93B2CE;
+  --on-success: #13241C;
+  --on-warning: #13241C;
+  --on-danger: #13241C;
+  --on-info: #13241C;
+  --success-soft: rgba(134, 189, 151, 0.12);
+  --warning-soft: rgba(223, 163, 106, 0.12);
+  --danger-soft: rgba(222, 141, 126, 0.10);
+  --info-soft: rgba(147, 178, 206, 0.12);
+
+  --band-low: var(--danger);
+  --band-mid: var(--accent);
+  --band-high: var(--success);
+
+  --scrim: rgba(4, 12, 8, 0.55);
+  --shadow-popover: 0 8px 28px rgba(0, 0, 0, 0.4);
+  --shadow-hover: 0 4px 16px rgba(0, 0, 0, 0.3);
+  --shadow-plaque: 0 12px 32px rgba(0, 0, 0, 0.45);
+}

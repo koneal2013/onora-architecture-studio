@@ -1,0 +1,5 @@
+﻿Sound Effects License: Creative Commons Zero (CC0 1.0 Universal — Public Domain)
+Source: Kenney.nl "Interface Sounds" (https://kenney.nl/assets/interface-sounds)
+Mirror: https://github.com/Calinou/kenney-interface-sounds
+
+All audio files in this directory are dedicated to the public domain under CC0 1.0.

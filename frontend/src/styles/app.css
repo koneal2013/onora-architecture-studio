@@ -1,0 +1,464 @@
+/* ==========================================================================
+   ONORA ARCHITECTURE STUDIO — BASE EDITORIAL STYLES & PRIMITIVES
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font: var(--body-m);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background-color var(--duration-slow) var(--ease-standard),
+    color var(--duration-slow) var(--ease-standard);
+}
+
+/* ---- Focus ring: 2px gold, offset 2 everywhere ---- */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---- Editorial typography helpers ---- */
+.onora-kicker {
+  font: var(--label-m);
+  letter-spacing: var(--tracking-m);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.onora-display-l {
+  font: var(--display-l);
+  margin: 0;
+  color: var(--text);
+}
+
+.onora-display-m {
+  font: var(--display-m);
+  margin: 0;
+  color: var(--text);
+}
+
+.onora-display-s {
+  font: var(--display-s);
+  margin: 0;
+  color: var(--text);
+}
+
+.onora-value-l {
+  font: var(--value-l);
+  font-variant-numeric: tabular-nums;
+}
+
+.onora-value-m {
+  font: var(--value-m);
+  font-variant-numeric: tabular-nums;
+}
+
+.onora-value-s {
+  font: var(--value-s);
+  font-variant-numeric: tabular-nums;
+}
+
+.onora-body {
+  font: var(--body-m);
+  color: var(--text);
+}
+
+.onora-body-s {
+  font: var(--body-s);
+  color: var(--muted);
+}
+
+.onora-mono {
+  font: var(--mono-s);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Coach Taylor Reed's voice (Lora italic + 3px gold left rule ONLY) ---- */
+.taylor-voice {
+  font: var(--body-s);
+  font-style: italic;
+  color: var(--text);
+  border-left: 3px solid var(--accent);
+  padding: var(--space-2) var(--space-3);
+  margin: var(--space-2) 0;
+  background: var(--accent-soft);
+  border-radius: 0 var(--radius-badge) var(--radius-badge) 0;
+}
+
+.taylor-voice-byline {
+  display: block;
+  margin-top: var(--space-1);
+  font: var(--label-xs);
+  font-style: normal;
+  letter-spacing: var(--tracking-xs);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ---- Official Onora Logo Plaque ---- */
+.onora-plaque {
+  display: block;
+  object-fit: cover;
+  border: 1px solid var(--header-accent-line);
+  box-shadow: var(--shadow-plaque);
+  flex: none;
+}
+
+.onora-plaque-sm {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.onora-plaque-md {
+  width: 44px;
+  height: 44px;
+  border-radius: 9px;
+}
+
+.onora-plaque-lg {
+  width: 84px;
+  height: 84px;
+  border-radius: 12px;
+}
+
+/* ---- Surfaces & Hairline Panels ---- */
+.onora-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-surface-web);
+}
+
+.onora-floating {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-surface-web);
+  box-shadow: var(--shadow-popover);
+}
+
+.onora-hairline {
+  height: 1px;
+  background: var(--border);
+  border: 0;
+  margin: 0;
+}
+
+/* ---- Buttons (hover ~10% darken, disabled .5, no gradients) ---- */
+button {
+  font-family: var(--font-ui);
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard),
+    filter var(--duration-fast) var(--ease-standard);
+}
+
+button:hover:not(:disabled) {
+  filter: brightness(0.94);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  background: var(--accent);
+  color: var(--on-accent);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-control-web);
+  padding: var(--space-2) var(--space-4);
+  font: var(--label-l);
+  letter-spacing: var(--tracking-l);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control-web);
+  padding: var(--space-2) var(--space-3);
+  font: var(--label-l);
+  letter-spacing: var(--tracking-l);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.btn-header {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  background: var(--header-surface);
+  color: var(--header-text);
+  border: 1px solid var(--header-border);
+  border-radius: var(--radius-control-web);
+  padding: 6px 10px;
+  font: var(--label-s);
+  letter-spacing: var(--tracking-s);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.btn-header:hover:not(:disabled) {
+  border-color: var(--header-accent-line);
+}
+
+.btn-header-accent {
+  background: var(--header-accent);
+  color: var(--header-on-accent);
+  border-color: var(--header-accent);
+}
+
+.btn-danger-solid {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  background: var(--danger);
+  color: var(--on-danger);
+  border: 1px solid var(--danger);
+  border-radius: var(--radius-control-web);
+  padding: var(--space-2) var(--space-3);
+  font: var(--label-l);
+  letter-spacing: var(--tracking-l);
+  text-transform: uppercase;
+}
+
+/* ---- Pills & Badges ---- */
+.onora-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  border-radius: var(--radius-pill);
+  padding: 3px 9px;
+  font: var(--label-xs);
+  letter-spacing: var(--tracking-xs);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.onora-pill-accent {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--accent-line);
+}
+
+.onora-pill-success {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.onora-pill-warning {
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+
+.onora-pill-danger {
+  background: var(--danger);
+  color: var(--on-danger);
+}
+
+.onora-pill-info {
+  background: var(--info-soft);
+  color: var(--info);
+}
+
+/* ---- Calibrated-Notice Register (recoverable errors: ink + gold action) ---- */
+.calibrated-notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-surface-web);
+  padding: var(--space-3) var(--space-4);
+  font: var(--body-s);
+}
+
+/* ---- Two-Step Destructive Confirmation Surface ---- */
+.confirm-destructive {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  background: var(--danger-soft);
+  border: 1px solid var(--danger);
+  border-radius: var(--radius-surface-web);
+  padding: var(--space-3);
+  color: var(--text);
+  font: var(--body-s);
+}
+
+/* ---- Workspace Shell ---- */
+.studio-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  width: 100%;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.studio-header {
+  flex: none;
+  background: var(--header-bg);
+  color: var(--header-text);
+  border-bottom: 1px solid var(--header-border);
+  min-height: 54px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-4);
+  z-index: 30;
+}
+
+.studio-workspace {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  position: relative;
+  overflow: hidden;
+}
+
+.studio-canvas-stage {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+/* ---- Modal Backdrop ---- */
+.studio-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: var(--scrim);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+}
+
+.studio-modal {
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sheet);
+  box-shadow: var(--shadow-popover);
+  max-height: 92dvh;
+  width: min(1120px, 100%);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ---- Dark Forest Toast ---- */
+.studio-toast {
+  background: var(--header-bg);
+  color: var(--header-text);
+  border: 1px solid var(--header-accent-line);
+  border-radius: var(--radius-surface-web);
+  box-shadow: var(--shadow-popover);
+  padding: var(--space-3) var(--space-4);
+  font: var(--body-s);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* ---- Spinner (900ms = --duration-count) ---- */
+@keyframes onora-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin {
+  animation: onora-spin var(--duration-count) linear infinite;
+}
+
+@keyframes onora-rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--rise-s));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.onora-enter {
+  animation: onora-rise var(--duration-base) var(--ease-enter);
+}
+
+/* ---- Quiet Scrollbars ---- */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: var(--radius-pill);
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ---- Print styles for 3-page study playbooks ---- */
+@media print {
+  body {
+    background: #FFFFFF;
+    color: #13241C;
+  }
+
+  .studio-header,
+  .no-print {
+    display: none !important;
+  }
+
+  .playbook-print-page {
+    break-after: page;
+    page-break-after: always;
+  }
+}
